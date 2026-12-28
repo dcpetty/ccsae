@@ -120,7 +120,7 @@ rows = [SEP.join(
     [ chr(ord('a') + i) ] + [ str(c) for c in r ]
         + [ links[2 * i + 1] ] + [ links[2 * i] ])
     for i, r in enumerate(rects) ]
-# print('\n'.join(rows))
+print('\n'.join(rows))
 
 # HTML templates for area, map, and doc.
 html_area_temp = """  <area shape="rect" coords="{coords}" href="{href}" alt="{alt}"
@@ -160,6 +160,8 @@ html_doc = html_doc_temp.format(
 
 # Write html_doc to path.
 path = op.realpath(op.join(op.dirname(op.realpath(__file__)), output_path))
+# print(path)
+
 with open(path, 'w') as f:
     print(f"Writing {path}...")
     f.write(html_doc)
