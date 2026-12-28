@@ -174,4 +174,3 @@ for i in range(len(links)):
 """
 # A Google Drive image link format is:
 # image_uri = f"https://drive.google.com/thumbnail?sz=w{WIDTH}&id=1ar4V1rMkHv4eR4sxu3aK1VeCSMSKssRM"
-
