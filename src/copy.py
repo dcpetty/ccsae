@@ -8,17 +8,23 @@
 import os.path as op
 import shutil as su
 
-image_src = '../ccsae-explainer-graphics/'  # image source directory
-image_dest = '../images/'                   # image destination directory
-image_base = 'fseicdace'                    # base filename of destination images
-image_ext = '.png'                          # destination image filename extension
+# Framework showing the effects of increased carbon dioxide
+# in the atmosphere on coastal environments
+image_base = 'fseicdace'    # base filename of destination images
+image_ext = '.png'          # destination image filename extension
+version = 'v2'              # data key
 
-# A list of 16 files in order.
-# - The 1st corresponds to f"{image_base}-a{ext}" 
-# - The 2nd corresponds to f"{image_base}-b{ext}"
-# ...
-# - The 16th corresponds to f"{image_base}-p{ext}" 
-files = [ l for l in """
+data = {
+    'v1':  # V1 from 2025/06.
+        [
+            '../data/ccsae-explainer-graphics-v1/', # image source directory
+            '../images/',                           # image destination directory
+            # A list of 16 files in order.
+            # - The 1st corresponds to f"{image_base}-a{ext}"
+            # - The 2nd corresponds to f"{image_base}-b{ext}"
+            # ...
+            # - The 16th corresponds to f"{image_base}-p{ext}"
+            [ l for l in """
 1CO2.png
 2warm-air.png
 3acidification.png
@@ -35,8 +41,39 @@ files = [ l for l in """
 14atlantic.png
 15marine-life.png
 16human-life.png
-""".split('\n') if l ]
-# print(files)
+            """.split('\n') if l.strip() ],
+        ],
+    'v2':   # V2 from 2026/12.
+        [
+            '../data/ccsae-explainer-graphics-v2/', # image source directory
+            '../images/v2/',                        # image destination directory
+            # A list of 16 files in order.
+            # - The 1st corresponds to f"{image_base}-a{ext}"
+            # - The 2nd corresponds to f"{image_base}-b{ext}"
+            # ...
+            # - The 16th corresponds to f"{image_base}-p{ext}"
+            [ l for l in """
+a.png
+b.png
+c.png
+d.png
+e.png
+f.png
+g.png
+h.png
+i.png
+j.png
+l.png
+m.png
+n.png
+o.png
+p.png
+            """.split('\n') if l.strip() ],
+        ],
+    }
+
+image_src, image_dest, files = data[version]
+# print(image_src, image_dest, files)
 
 # Copy the files accordingly
 src_dir = op.realpath(op.join(op.dirname(op.realpath(__file__)), image_src))
