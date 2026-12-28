@@ -1,0 +1,45 @@
+<!-- https://dcpetty.dev/ccsae/ v0.5 -->
+<div>
+<map name="ccsae-map">
+<area shape="rect" coords="139,011,510,58" href="https://sites.google.com/view/coastal-climate-science/explainers/increasing-co2" alt="increasing co2 in the atmosphere"
+  onmouseover="light('a')" onmouseout="dark()" />
+<area shape="rect" coords="190,26,236,291" href="https://sites.google.com/view/coastal-climate-science/explainers/warmer-air" alt="warmer air and the greenhouse effect"
+  onmouseover="light('b')" onmouseout="dark()" />
+<area shape="rect" coords="037,411,181,453" href="https://sites.google.com/view/coastal-climate-science/explainers/ocean-acidification" alt="ocean acidification"
+  onmouseover="light('c')" onmouseout="dark()" />
+<area shape="rect" coords="188,207,235,294" href="https://sites.google.com/view/coastal-climate-science/explainers/warmer-ocean" alt="warmer ocean water"
+  onmouseover="light('d')" onmouseout="dark()" />
+<area shape="rect" coords="325,237,371,320" href="https://sites.google.com/view/coastal-climate-science/explainers/more-water-vapor" alt="more water vapor in the air"
+  onmouseover="light('e')" onmouseout="dark()" />
+<area shape="rect" coords="442,241,492,331" href="https://sites.google.com/view/coastal-climate-science/explainers/melting-glaciers" alt="melting glaciers and ice sheets"
+  onmouseover="light('f')" onmouseout="dark()" />
+<area shape="rect" coords="528,367,575,473" href="https://sites.google.com/view/coastal-climate-science/explainers/water-salinity" alt="regional changes in water salinity"
+  onmouseover="light('g')" onmouseout="dark()" />
+<area shape="rect" coords="317,399,365,500" href="https://sites.google.com/view/coastal-climate-science/explainers/more-clouds" alt="more clouds and turbulence"
+  onmouseover="light('h')" onmouseout="dark()" />
+<area shape="rect" coords="140,510,289,548" href="https://sites.google.com/view/coastal-climate-science/explainers/sea-level" alt="rising sea level"
+  onmouseover="light('i')" onmouseout="dark()" />
+<area shape="rect" coords="446,441,490,559" href="https://sites.google.com/view/coastal-climate-science/explainers/water-density" alt="changes in water density"
+  onmouseover="light('j')" onmouseout="dark()" />
+
+<area shape="rect" coords="075,629,234,677" href="https://sites.google.com/view/coastal-climate-science/explainers/algal-blooms" alt="harmful algal blooms (habs)"
+  onmouseover="light('l')" onmouseout="dark()" />
+<area shape="rect" coords="274,568,431,609" href="https://sites.google.com/view/coastal-climate-science/explainers/extreme-weather" alt="extreme and changing weather"
+  onmouseover="light('m')" onmouseout="dark()" />
+<area shape="rect" coords="450,629,614,670" href="https://sites.google.com/view/coastal-climate-science/explainers/ocean-circulation" alt="changes to atlantic ocean circulation"
+  onmouseover="light('n')" onmouseout="dark()" />
+<area shape="rect" coords="053,748,308,790" href="https://sites.google.com/view/coastal-climate-science/explainers/harm-to-marine" alt="harm to marine life"
+  onmouseover="light('o')" onmouseout="dark()" />
+<area shape="rect" coords="364,784,629,828" href="https://sites.google.com/view/coastal-climate-science/explainers/harm-to-human" alt="harm to human and terrestrial life"
+  onmouseover="light('p')" onmouseout="dark()" />
+</map>
+<img id="ccsae" style="display: block; margin: auto; background-color: gold;"
+  usemap="#ccsae-map" src="https://dcpetty.dev/ccsae/images/fseicdace.png" alt="ccsae" />
+<script>
+  const uri = `https://dcpetty.dev/ccsae/images/fseicdace`, ext = `.png`;
+  const img = document.querySelector(`img#ccsae`);
+  // console.log(img);
+  function light(id) { img.src = `uri-{id}${ext}`; }
+  function dark() { img.src = `uri{ext}`; }
+</script>
+</div>
