@@ -48,11 +48,11 @@ data = {
         [
             '../data/ccsae-explainer-graphics-v2/', # image source directory
             '../images/v2/',                        # image destination directory
-            # A list of 15 files in order.
+            # A list of 16 files in order.
             # - The 1st corresponds to f"{image_base}-a{ext}"
             # - The 2nd corresponds to f"{image_base}-b{ext}"
             # ...
-            # - The 15th corresponds to f"{image_base}-o{ext}"
+            # - The 16th corresponds to f"{image_base}-p{ext}"
             [ l for l in """
 a.png
 b.png
@@ -69,6 +69,7 @@ m.png
 n.png
 o.png
 p.png
+q.png
             """.split('\n') if l.strip() ],
         ],
     }
