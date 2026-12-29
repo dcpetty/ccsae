@@ -1,6 +1,6 @@
 # ccsae
 
-Files for generating [HTML](./ccsae.html) to go with [*Coastal Climate Science &mdash; Activities and Experiments*](https://sites.google.com/view/coastal-climate-science) (CCSAE) [explainers](https://sites.google.com/view/coastal-climate-science/explainers).
+Files for generating HTML ([v1](./ccsae.html) &amp; [v2](./ccsae-v2.html)) to go with [*Coastal Climate Science &mdash; Activities and Experiments*](https://sites.google.com/view/coastal-climate-science) (CCSAE) [explainers](https://sites.google.com/view/coastal-climate-science/explainers).
 
 ## Version 0.1
 
@@ -34,55 +34,116 @@ This is a <span style="font-variant: small-caps;">`Draft`</span>, with more work
 
 The fifth version of [https://dcpetty.dev/ccsae/ccsae.html](https://dcpetty.dev/ccsae/ccsae.html) using an `<img>` [`<map>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/map) was updated to include images that reflect the latest from [https://sites.google.com/view/coastal-climate-science/](https://sites.google.com/view/coastal-climate-science/) and that now include *16* explainers.
 
+## Version 0.6
+
+The sixth version is a *complete rewrite* of everything, starting with a different base image ([v1](https://dcpetty.dev/ccsae/images/fseicdace.png) vs. [v2](https://dcpetty.dev/ccsae/images/v2/fseicdace.png)). The changes are:
+
+- **Areas:** the "Less dissolved oxygen in water" explainer is no longer linked and the other explainers are re-lettered `a`–`o`; all have new coordinates (see [diagram](https://github.com/dcpetty/ccsae/blob/main/data/ccse-v2.pdf)); an area `p` (lower left) links to the [source page](https://dcpetty.dev/ccsae/)
+- **Images:** new hover images in `images/v2/`, on a `lightcoral` background instead of `gold`
+- **Data:** coordinates, links and alt text are read from `data/ccsae-v2.csv` instead of being hard-coded in the script
+- **Script:** `src/ccsae2.py` generates `ccsae-v2.html` using two simple templates, and checks the CSV for bad coordinates and duplicate IDs
+- **Accessibility:** areas highlight on keyboard focus, alt text keeps its capitalization and the image has a descriptive `alt`
+- **Responsive:** the image shrinks to fit narrow pages and the area coordinates scale with it
+- **Performance:** hover images are preloaded
+- **Copying images:** `src/copy.py` now has a `main(ver)` function and a list of v2 files
+
 ## Code
 
-The generated `<div>` suitable for embedding in a [Google site](https://sites.google.com/) can be found in raw form [here](https://raw.githubusercontent.com/dcpetty/ccsae/refs/heads/main/ccsae.html) and is shown below:
+The generated `<div>` suitable for embedding in a [Google site](https://sites.google.com/) can be found in raw form [here](https://raw.githubusercontent.com/dcpetty/ccsae/refs/heads/main/ccsae-v2.html) and is shown below:
 
 ```html
-<!-- https://dcpetty.dev/ccsae/ v0.5 -->
+<!-- https://dcpetty.dev/ccsae/ v0.6 -->
 <div>
 <map name="ccsae-map">
-  <area shape="rect" coords="275,090,455,130" href="https://sites.google.com/view/coastal-climate-science/explainers/increasing-co2" alt="increasing co2 in the atmosphere"
-    onmouseover="light('a')" onmouseout="dark()" />
-  <area shape="rect" coords="385,195,530,225" href="https://sites.google.com/view/coastal-climate-science/explainers/warmer-air" alt="warmer air and the greenhouse effect"
-    onmouseover="light('b')" onmouseout="dark()" />
-  <area shape="rect" coords="120,255,220,305" href="https://sites.google.com/view/coastal-climate-science/explainers/ocean-acidification" alt="ocean acidification"
-    onmouseover="light('c')" onmouseout="dark()" />
-  <area shape="rect" coords="245,280,365,320" href="https://sites.google.com/view/coastal-climate-science/explainers/warmer-ocean" alt="warmer ocean water"
-    onmouseover="light('d')" onmouseout="dark()" />
-  <area shape="rect" coords="440,275,535,335" href="https://sites.google.com/view/coastal-climate-science/explainers/more-water-vapor" alt="more water vapor in the air"
-    onmouseover="light('e')" onmouseout="dark()" />
-  <area shape="rect" coords="555,280,675,320" href="https://sites.google.com/view/coastal-climate-science/explainers/melting-glaciers" alt="melting glaciers and ice sheets"
-    onmouseover="light('f')" onmouseout="dark()" />
-  <area shape="rect" coords="585,375,705,415" href="https://sites.google.com/view/coastal-climate-science/explainers/water-salinity" alt="regional changes in water salinity"
-    onmouseover="light('g')" onmouseout="dark()" />
-  <area shape="rect" coords="460,435,540,490" href="https://sites.google.com/view/coastal-climate-science/explainers/More-clouds " alt="more clouds and turbulence"
-    onmouseover="light('h')" onmouseout="dark()" />
-  <area shape="rect" coords="375,475,450,515" href="https://sites.google.com/view/coastal-climate-science/explainers/sea-level" alt="rising sea level"
-    onmouseover="light('i')" onmouseout="dark()" />
-  <area shape="rect" coords="550,470,650,520" href="https://sites.google.com/view/coastal-climate-science/explainers/water-density" alt="changes in water density"
-    onmouseover="light('j')" onmouseout="dark()" />
-  <area shape="rect" coords="200,545,265,615" href="https://sites.google.com/view/coastal-climate-science/explainers/less-dissolved-oxygen" alt="less dissolved oxygen in water"
-    onmouseover="light('k')" onmouseout="dark()" />
-  <area shape="rect" coords="285,560,370,610" href="https://sites.google.com/view/coastal-climate-science/explainers/algal-blooms" alt="harmful algal blooms (habs)"
-    onmouseover="light('l')" onmouseout="dark()" />
-  <area shape="rect" coords="450,540,575,600" href="https://sites.google.com/view/coastal-climate-science/explainers/extreme-weather" alt="extreme and changing weather"
-    onmouseover="light('m')" onmouseout="dark()" />
-  <area shape="rect" coords="560,615,660,675" href="https://sites.google.com/view/coastal-climate-science/explainers/ocean-circulation" alt="changes to atlantic ocean circulation"
-    onmouseover="light('n')" onmouseout="dark()" />
-  <area shape="rect" coords="280,755,380,810" href="https://sites.google.com/view/coastal-climate-science/explainers/harm-to-marine" alt="harm to marine life"
-    onmouseover="light('o')" onmouseout="dark()" />
-  <area shape="rect" coords="460,785,600,835" href="https://sites.google.com/view/coastal-climate-science/explainers/harm-to-human" alt="harm to human and terrestrial life"
-    onmouseover="light('p')" onmouseout="dark()" />
+  <area shape="rect" coords="135,010,510,060"
+    href="https://sites.google.com/view/coastal-climate-science/explainers/increasing-co2"
+    alt="Increasing CO2 in the atmosphere"
+    onmouseover="light('a')" onmouseout="dark()" onfocus="light('a')" onblur="dark()" />
+  <area shape="rect" coords="325,105,375,190"
+    href="https://sites.google.com/view/coastal-climate-science/explainers/warmer-air"
+    alt="Warmer air and the greenhouse effect"
+    onmouseover="light('b')" onmouseout="dark()" onfocus="light('b')" onblur="dark()" />
+  <area shape="rect" coords="035,410,185,460"
+    href="https://sites.google.com/view/coastal-climate-science/explainers/ocean-acidification"
+    alt="Ocean acidification"
+    onmouseover="light('c')" onmouseout="dark()" onfocus="light('c')" onblur="dark()" />
+  <area shape="rect" coords="185,205,240,295"
+    href="https://sites.google.com/view/coastal-climate-science/explainers/warmer-ocean"
+    alt="Warmer ocean water"
+    onmouseover="light('d')" onmouseout="dark()" onfocus="light('d')" onblur="dark()" />
+  <area shape="rect" coords="325,235,375,320"
+    href="https://sites.google.com/view/coastal-climate-science/explainers/more-water-vapor"
+    alt="More water vapor in the air"
+    onmouseover="light('e')" onmouseout="dark()" onfocus="light('e')" onblur="dark()" />
+  <area shape="rect" coords="445,235,495,340"
+    href="https://sites.google.com/view/coastal-climate-science/explainers/melting-glaciers"
+    alt="Melting glaciers and ice sheets"
+    onmouseover="light('f')" onmouseout="dark()" onfocus="light('f')" onblur="dark()" />
+  <area shape="rect" coords="530,370,580,475"
+    href="https://sites.google.com/view/coastal-climate-science/explainers/water-salinity"
+    alt="Regional changes in water salinity"
+    onmouseover="light('g')" onmouseout="dark()" onfocus="light('g')" onblur="dark()" />
+  <area shape="rect" coords="325,400,375,510"
+    href="https://sites.google.com/view/coastal-climate-science/explainers/More-clouds"
+    alt="More clouds and turbulence"
+    onmouseover="light('h')" onmouseout="dark()" onfocus="light('h')" onblur="dark()" />
+  <area shape="rect" coords="145,510,290,555"
+    href="https://sites.google.com/view/coastal-climate-science/explainers/sea-level"
+    alt="Rising sea level"
+    onmouseover="light('i')" onmouseout="dark()" onfocus="light('i')" onblur="dark()" />
+  <area shape="rect" coords="445,445,495,560"
+    href="https://sites.google.com/view/coastal-climate-science/explainers/water-density"
+    alt="Changes in water density"
+    onmouseover="light('j')" onmouseout="dark()" onfocus="light('j')" onblur="dark()" />
+  <area shape="rect" coords="080,625,240,675"
+    href="https://sites.google.com/view/coastal-climate-science/explainers/algal-blooms"
+    alt="Harmful algal blooms (HABs)"
+    onmouseover="light('k')" onmouseout="dark()" onfocus="light('k')" onblur="dark()" />
+  <area shape="rect" coords="270,565,435,610"
+    href="https://sites.google.com/view/coastal-climate-science/explainers/extreme-weather"
+    alt="Extreme and changing weather"
+    onmouseover="light('l')" onmouseout="dark()" onfocus="light('l')" onblur="dark()" />
+  <area shape="rect" coords="450,625,620,670"
+    href="https://sites.google.com/view/coastal-climate-science/explainers/ocean-circulation"
+    alt="Changes to Atlantic Ocean circulation"
+    onmouseover="light('m')" onmouseout="dark()" onfocus="light('m')" onblur="dark()" />
+  <area shape="rect" coords="050,750,315,795"
+    href="https://sites.google.com/view/coastal-climate-science/explainers/harm-to-marine"
+    alt="Harm to marine life"
+    onmouseover="light('n')" onmouseout="dark()" onfocus="light('n')" onblur="dark()" />
+  <area shape="rect" coords="365,785,630,830"
+    href="https://sites.google.com/view/coastal-climate-science/explainers/harm-to-human"
+    alt="Harm to human and terrestrial life"
+    onmouseover="light('o')" onmouseout="dark()" onfocus="light('o')" onblur="dark()" />
+  <area shape="rect" coords="010,800,210,840"
+    href="https://dcpetty.dev/ccsae/"
+    alt="Source repository for code and images"
+    onmouseover="light('p')" onmouseout="dark()" onfocus="light('p')" onblur="dark()" />
 </map>
-<img id="ccsae" style="display: block; margin: auto; background-color: gold;"
-  usemap="#ccsae-map" src="https://dcpetty.dev/ccsae/images/fseicdace.png" alt="ccsae" />
+<img id="ccsae" usemap="#ccsae-map" alt="Coastal Climate Science / Activities and Experiments"
+  style="display: block; margin: auto; max-width: 100%; height: auto; background-color: lightcoral;"
+  src="https://dcpetty.dev/ccsae/images/v2/fseicdace.png" />
 <script>
-  const uri = `https://dcpetty.dev/ccsae/images/fseicdace`, ext = `.png`;
+  const uri = `https://dcpetty.dev/ccsae/images/v2/fseicdace`, ext = `.png`;
   const img = document.querySelector(`img#ccsae`);
   // console.log(img);
   function light(id) { img.src = `${uri}-${id}${ext}`; }
   function dark() { img.src = `${uri}${ext}`; }
+
+  // Preload the hover images.
+  [...`abcdefghijklmnop`].forEach(id => { new Image().src = `${uri}-${id}${ext}`; });
+
+  // Scale the area coords to match the displayed size of the image.
+  const areas = document.querySelectorAll(`map[name="ccsae-map"] area`);
+  const original = Array.from(areas, a => a.coords.split(`,`).map(Number));
+  function rescale() {
+    if (!img.clientWidth || !img.naturalWidth) return;  // not yet shown
+    const scale = img.clientWidth / img.naturalWidth;
+    areas.forEach((a, i) =>
+      a.coords = original[i].map(n => Math.round(n * scale)).join(`,`));
+  }
+  new ResizeObserver(rescale).observe(img);
+  img.addEventListener(`load`, rescale);
 </script>
 </div>
 ```
