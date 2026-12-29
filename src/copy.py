@@ -3,6 +3,7 @@
 # copy.py
 #
 # Copy CCSAE files from image_src dir to a fixed format in image_dest dir.
+# main(ver) copies the files listed under data[ver].
 #
 
 import os.path as op
@@ -12,7 +13,7 @@ import shutil as su
 # in the atmosphere on coastal environments
 image_base = 'fseicdace'    # base filename of destination images
 image_ext = '.png'          # destination image filename extension
-version = 'v2'              # data key
+version = 'v2'              # default data key
 
 data = {
     'v1':  # V1 from 2025/06.
@@ -72,16 +73,24 @@ p.png
         ],
     }
 
-image_src, image_dest, files = data[version]
-# print(image_src, image_dest, files)
 
-# Copy the files accordingly
-src_dir = op.realpath(op.join(op.dirname(op.realpath(__file__)), image_src))
-dest_dir = op.realpath(op.join(op.dirname(op.realpath(__file__)), image_dest))
-# print(image_src, image_dest)
+def main(ver):
+    """Copy the files listed in data[ver] from its source directory to its
+    destination directory, renaming them in order to -a, -b, and so on."""
+    image_src, image_dest, files = data[ver]
+    # print(image_src, image_dest, files)
 
-for i, name in enumerate(files):
-    from_path = op.join(src_dir, name)
-    to_path = op.join(dest_dir, f"{image_base}-{chr(ord('a') + i)}{image_ext}")
-    print(f"  {from_path}\n\u2192 {to_path}")
-    su.copy(from_path, to_path)
+    # Copy the files accordingly
+    src_dir = op.realpath(op.join(op.dirname(op.realpath(__file__)), image_src))
+    dest_dir = op.realpath(op.join(op.dirname(op.realpath(__file__)), image_dest))
+    # print(image_src, image_dest)
+
+    for i, name in enumerate(files):
+        from_path = op.join(src_dir, name)
+        to_path = op.join(dest_dir, f"{image_base}-{chr(ord('a') + i)}{image_ext}")
+        print(f"  {from_path}\n\u2192 {to_path}")
+        su.copy(from_path, to_path)
+
+
+if __name__ == '__main__':
+    main(version)
