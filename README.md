@@ -2,6 +2,14 @@
 
 Files for generating HTML ([v1](./ccsae.html) &amp; [v2](./ccsae-v2.html)) to go with [*Coastal Climate Science &mdash; Activities and Experiments*](https://sites.google.com/view/coastal-climate-science) (CCSAE) [explainers](https://sites.google.com/view/coastal-climate-science/explainers).
 
+## Version 0.7
+
+CCSAE is now the [Coastal Climate Change Toolkit](https://coastal-climate.mit.edu/) (CCCT). Versions 0.1–0.6 are kept as history under the old name.
+
+- Explainer links now point to `coastal-climate.mit.edu`
+- Files are renamed from `ccsae` to `ccct`
+- The repository moved from [ccsae](https://github.com/dcpetty/ccsae) to [ccct](https://github.com/dcpetty/ccct)
+
 ## Version 0.6
 
 The sixth version is a *complete rewrite* of everything, starting with a different base image ([v1](https://dcpetty.dev/ccsae/images/fseicdace.png) vs. [v2](https://dcpetty.dev/ccsae/images/v2/fseicdace.png)). The changes are:
